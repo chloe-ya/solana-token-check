@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Token Check — Check before you buy</title>
+<meta name="description" content="Paste a Solana token address and get a bilingual risk card in seconds: liquidity, pool age, mint/freeze authority, holder concentration and recent buy/sell pressure. Read-only data from CoinGecko API and Solana.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🔍 <strong>Solana Token Check</strong> <span class="tag" data-i18n="tagline">Check before you buy</span></div>
+  <div class="lang-switch">
+    <button id="lang-en" class="lang-btn active" type="button">EN</button>
+    <button id="lang-zh" class="lang-btn" type="button">中文</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1 data-i18n="hero_title">Paste a Solana token address.<br>Get a risk card in ~10 seconds.</h1>
+    <p class="sub" data-i18n="hero_sub">Liquidity, pool age, mint &amp; freeze authority, holder concentration and recent buy/sell pressure — every number traceable to its source.</p>
+    <form id="check-form" class="check-form">
+      <input id="address" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+        placeholder="Solana mint address, e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+        aria-label="Solana token address">
+      <button id="check-btn" type="submit" data-i18n="check_btn">Check token</button>
+    </form>
+    <div class="examples">
+      <span data-i18n="try">Try:</span>
+      <button type="button" class="chip" data-address="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+      <button type="button" class="chip" data-address="EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</button>
+      <button type="button" class="chip" data-address="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+      <button type="button" class="chip" data-address="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+      <button type="button" class="chip" data-address="4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R">RAY</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section id="result" class="result" hidden>
+    <div class="card">
+      <div class="card-head">
+        <div class="token-id">
+          <img id="token-img" alt="" hidden>
+          <div>
+            <h2 id="token-name">—</h2>
+            <p class="mono" id="token-address">—</p>
+          </div>
+        </div>
+        <div id="verdict" class="verdict">—</div>
+      </div>
+      <p id="conclusion" class="conclusion"></p>
+      <dl class="facts" id="facts"></dl>
+      <h3 data-i18n="flags_title">Risk flags</h3>
+      <ul id="flags" class="flags"></ul>
+      <h3 data-i18n="holders_title">Top holders</h3>
+      <div class="holders-wrap">
+        <table class="holders" id="holders-table">
+          <thead><tr><th>#</th><th data-i18n="col_holder">Holder</th><th data-i18n="col_share">Share</th></tr></thead>
+          <tbody id="holders-body"></tbody>
+        </table>
+        <p id="holders-note" class="note"></p>
+      </div>
+      <h3 data-i18n="trades_title">Recent trades (top pool)</h3>
+      <p id="trades-summary" class="note"></p>
+      <table class="trades" id="trades-table">
+        <thead><tr><th data-i18n="col_side">Side</th><th data-i18n="col_price">Price (USD)</th><th data-i18n="col_volume">Volume (USD)</th><th data-i18n="col_time">Time</th></tr></thead>
+        <tbody id="trades-body"></tbody>
+      </table>
+      <p class="sources" id="sources"></p>
+      <p class="disclaimer" data-i18n="disclaimer">Educational tool only — not financial advice. Figures come from CoinGecko API (token, pools, trades) and Solana on-chain data (mint authority, largest accounts). Always do your own research.</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2 data-i18n="how_title">How it works</h2>
+    <ol>
+      <li data-i18n="how_1">You paste a Solana mint address. Nothing is signed, no wallet is connected, no trade happens.</li>
+      <li data-i18n="how_2">The server reads CoinGecko API (token info, top pools, recent trades) and Solana on-chain data (mint authority, largest accounts).</li>
+      <li data-i18n="how_3">A rule-based card scores the token on liquidity, pool age, authorities, concentration and sell pressure — with every number linked to its source.</li>
+    </ol>
+    <p class="attribution">Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Solana on-chain data · <span data-i18n="attribution_note">Powered by CoinGecko</span></p>
+  </section>
+</main>
+<footer class="footer">
+  <span data-i18n="footer">Built for the CoinGecko × Superteam Long Tail hackathon (Consumer Apps track). Read-only — no wallet, no trades, no fees.</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
