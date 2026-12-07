@@ -4,7 +4,7 @@
 > Built for the **CoinGecko × Superteam Long Tail hackathon** — Consumer Apps track.
 > Built from scratch during the hackathon (from 1 Dec 2026).
 
-**Live demo:** _(add the deployed URL here after deploy)_
+**Live demo:** https://solana-token-check-cv1c.onrender.com
 **Demo video (≤ 3 min):** _(add the YouTube / Loom / X link here)_
 **Track:** Consumer Apps · **Team:** Chloe Tan ([@mansssssya](https://x.com/mansssssya), [chloe-ya](https://github.com/chloe-ya))
 

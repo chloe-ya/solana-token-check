@@ -66,6 +66,6 @@ LIVE=1 npm test        # + live end-to-end tests
 ## Next steps in order
 
 1. API key form → `.env` → re-test (holders + dataMode pro). ✅ Done 2026-12-07 ~11:26 CST.
-2. **Chloe connects GitHub** (https://agent.meta.ai/connectors/connect/github) → create public repo `solana-token-check` under chloe-ya → push local `main` (commit `010bf29`, ready).
-3. **Chloe connects Vercel** (https://agent.meta.ai/connectors/connect/vercel) **or signs up at Render** → deploy with env vars `COINGECKO_API_KEY` + `COINGECKO_PLAN=pro` → verify `/api/health` = pro + BONK 200 → put demo URL in README + STATUS.md.
-4. Record demo video → Chloe confirms final copy → submit on Superteam (before 2026-12-16 07:59 Beijing).
+2. Public GitHub repo ✅ Done 2026-12-07 ~11:49 CST — https://github.com/chloe-ya/solana-token-check (public, main). Code pushed via connector snapshot (7583ea9, 14 text files); 4 screenshots uploaded via browser (dcf4ab9). `.env` never in repo. Note: direct `create_repository` via connector returned 403 until Chloe selected "All repositories"; the empty repo was then created in her Chrome.
+3. Live demo ✅ Done 2026-12-07 ~13:36 CST — https://solana-token-check-cv1c.onrender.com (Render free tier, GitHub signup, no phone/payment asked). Env vars `COINGECKO_PLAN=pro` + `COINGECKO_API_KEY` set on Render only. Verified: `/api/health` → `dataMode: pro`, BONK check 200 in ~6s, verdict low. Vercel was dropped (Chloe declined phone verification). **Favicon crash fixed 2026-12-07 ~13:37 CST:** browsers auto-requesting /favicon.ico crashed the server (unhandled ENOENT in the static stream); fixed in server.mjs (missing files → 404) + added public/favicon.ico (80a0594). Re-verified live 13:39 CST: health/home/favicon all 200, server stays up. Free tier sleeps when idle; first request may take 50s+.
+4. Record demo video → Chloe confirms final copy → submit on Superteam (before 2026-12-16 07:59 Beijing). Still to do: put demo URL in README.
