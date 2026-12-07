@@ -37,13 +37,21 @@ async function serveStatic(req, res) {
   const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
   const file = path.join(PUBLIC_DIR, rel);
   if (!file.startsWith(PUBLIC_DIR)) return sendJson(res, 403, { error: "Forbidden" });
-  try {
-    const ext = path.extname(file);
+  const ext = path.extname(file);
+  const stream = createReadStream(file);
+  stream.on("error", (err) => {
+    // Missing file (e.g. browsers auto-requesting /favicon.ico) must be a
+    // plain 404 — an unhandled stream error used to crash the process.
+    if (!res.headersSent) {
+      sendJson(res, err.code === "ENOENT" ? 404 : 500, { error: "Not found" });
+    } else {
+      res.destroy();
+    }
+  });
+  stream.on("open", () => {
     res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
-    createReadStream(file).pipe(res);
-  } catch {
-    sendJson(res, 404, { error: "Not found" });
-  }
+    stream.pipe(res);
+  });
 }
 
 async function handleCheck(req, res) {
